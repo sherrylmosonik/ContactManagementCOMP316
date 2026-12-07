@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple contact book: add, view, search and delete contacts." />
+  <title>Contact Management App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="hero">
+        <div class="hero-text">
+          <h1 class="brand">Contact<span>Book</span></h1>
+          <p>Keep names, emails and phone numbers in one place.</p>
+        </div>
+        <figure class="hero-img">
+          <img src="hero.svg" alt="Illustration of a phone showing a list of contacts" width="320" height="240" />
+          <figcaption>Your contacts, always at hand</figcaption>
+        </figure>
+      </div>
+
+      <nav id="menu" class="menu" aria-label="Main menu">
+        <button class="nav-btn" data-view="view-contacts">Contacts <span id="count-badge" class="badge">0</span></button>
+        <button class="nav-btn" data-view="add-contact-form">Add</button>
+        <button class="nav-btn" data-view="search-contact">Search</button>
+        <button class="nav-btn" data-view="delete-contact">Delete</button>
+        <button class="nav-btn nav-exit" data-view="exit-message">Exit</button>
+      </nav>
+    </header>
+
+    <main class="panel">
+      <section id="view-contacts" class="view hidden" aria-labelledby="h-view">
+        <h2 id="h-view">All contacts</h2>
+        <div id="contacts-list" class="list"></div>
+      </section>
+
+      <section id="add-contact-form" class="view hidden" aria-labelledby="h-add">
+        <h2 id="h-add">Add a contact</h2>
+        <form id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="e.g. Amina Wanjiru" autocomplete="off" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="e.g. amina@example.com" autocomplete="off" required />
+          </div>
+
+          <fieldset class="form-group phone-group">
+            <legend>Phone number <small>(optional)</small></legend>
+            <div class="phone-row">
+              <label for="country" class="sr-only">Country code</label>
+              <select id="country">
+                <optgroup label="East Africa">
+                  <option value="+254" selected>Kenya +254</option>
+                  <option value="+256">Uganda +256</option>
+                  <option value="+255">Tanzania +255</option>
+                  <option value="+250">Rwanda +250</option>
+                  <option value="+257">Burundi +257</option>
+                  <option value="+251">Ethiopia +251</option>
+                  <option value="+211">South Sudan +211</option>
+                  <option value="+252">Somalia +252</option>
+                </optgroup>
+                <optgroup label="Other countries">
+                  <option value="+234">Nigeria +234</option>
+                  <option value="+27">South Africa +27</option>
+                  <option value="+233">Ghana +233</option>
+                  <option value="+20">Egypt +20</option>
+                  <option value="+44">United Kingdom +44</option>
+                  <option value="+1">USA / Canada +1</option>
+                  <option value="+91">India +91</option>
+                  <option value="+971">UAE +971</option>
+                  <option value="+86">China +86</option>
+                  <option value="+49">Germany +49</option>
+                  <option value="+33">France +33</option>
+                </optgroup>
+              </select>
+              <label for="phone" class="sr-only">Phone number</label>
+              <input type="tel" id="phone" placeholder="e.g. 712 345 678" autocomplete="off" inputmode="tel" />
+            </div>
+          </fieldset>
+
+          <div id="add-message" class="message hidden" role="alert"></div>
+          <div class="actions">
+            <button type="submit" class="primary">Save contact</button>
+            <button type="button" class="ghost" data-view="view-contacts">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="search-contact" class="view hidden" aria-labelledby="h-search">
+        <h2 id="h-search">Search contacts</h2>
+        <div class="form-group">
+          <label for="search-input" class="sr-only">Search by name, email or phone</label>
+          <input type="search" id="search-input" placeholder="Search by name, email or phone" autocomplete="off" />
+        </div>
+        <p id="search-status" class="status" aria-live="polite"></p>
+        <div id="search-results" class="list"></div>
+      </section>
+
+      <section id="delete-contact" class="view hidden" aria-labelledby="h-delete">
+        <h2 id="h-delete">Delete a contact</h2>
+        <div id="delete-list" class="list"></div>
+      </section>
+
+      <section id="exit-message" class="view hidden" aria-labelledby="h-exit">
+        <div class="goodbye">
+          <h2 id="h-exit">Goodbye!</h2>
+          <p>Thank you for using the Contact Management App. Your contacts are saved on this device.</p>
+          <button class="primary" data-view="view-contacts">Reopen app</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p><small>Contact Management App &middot; Web Design CAT</small></p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="scriptIdeal.js"></script>
+</body>
+</html>
